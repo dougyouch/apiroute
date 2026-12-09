@@ -75,14 +75,24 @@ jobs:
         if: env.STATE != 'overtaken'
         run: uv build
 
-      - name: Publish to PyPI
+      - name: Check PyPI for this version
+        id: pypi
         if: env.STATE != 'overtaken'
         run: |
           if curl -sf "https://pypi.org/pypi/apiroute/$VERSION/json" > /dev/null; then
             echo "apiroute $VERSION is already published"
+            echo "published=true" >> "$GITHUB_OUTPUT"
           else
-            uv publish --trusted-publishing always
+            echo "published=false" >> "$GITHUB_OUTPUT"
           fi
+
+      # Trusted publishing through the PyPA action also signs and uploads attestations, which
+      # PyPI shows as the release's provenance.
+      - name: Publish to PyPI
+        if: env.STATE != 'overtaken' && steps.pypi.outputs.published == 'false'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          attestations: true
 
       - name: GitHub release
         if: env.STATE != 'overtaken'
