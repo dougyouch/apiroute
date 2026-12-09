@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.10.1](https://github.com/dougyouch/apiroute/compare/v2.10.0...v2.10.1) (2026-12-09)
+
+### Other changes
+
+- ci: publish to PyPI with attestations (f5d8afe)
+
 ## [2.10.0](https://github.com/dougyouch/apiroute/compare/v2.9.0...v2.10.0) (2026-11-05)
 
 ### Features
